@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SoundSoul — Your Music Personality</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0f;
+    --surface: #13131c;
+    --surface2: #1a1a27;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.14);
+    --text: #f0f0f8;
+    --muted: rgba(240,240,248,0.5);
+    --accent1: #b8f2a0;
+    --accent2: #a78bfa;
+    --accent3: #f97316;
+    --accent4: #38bdf8;
+    --accent5: #f43f5e;
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ─────────────────────── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.6;
+  }
+
+  /* ── AMBIENT GLOWS ─────────────────────── */
+  .glow-orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .glow-orb.g1 { width: 600px; height: 600px; background: radial-gradient(circle, rgba(167,139,250,0.12) 0%, transparent 70%); top: -200px; left: -200px; }
+  .glow-orb.g2 { width: 500px; height: 500px; background: radial-gradient(circle, rgba(249,115,22,0.08) 0%, transparent 70%); bottom: -150px; right: -150px; }
+  .glow-orb.g3 { width: 400px; height: 400px; background: radial-gradient(circle, rgba(56,189,248,0.06) 0%, transparent 70%); top: 40%; left: 60%; }
+
+  /* ── LAYOUT ────────────────────────────── */
+  #app {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  /* ── HEADER ────────────────────────────── */
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 3rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .logo span { color: var(--accent1); }
+
+  .badge {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border: 1px solid var(--border2);
+    padding: 0.25rem 0.6rem;
+    border-radius: 2rem;
+  }
+
+  /* ── HERO / LANDING ────────────────────── */
+  #landing {
+    text-align: center;
+    padding: 4rem 0 5rem;
+  }
+
+  .hero-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent1);
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 8vw, 5rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--accent2);
+  }
+
+  .hero-sub {
+    color: var(--muted);
+    font-size: 1.05rem;
+    max-width: 420px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.7;
+  }
+
+  /* ── BUTTONS ───────────────────────────── */
+  .btn-spotify {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--accent1);
+    color: #0a1f0a;
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    padding: 0.9rem 2rem;
+    border-radius: 100px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    text-decoration: none;
+  }
+  .btn-spotify:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(184,242,160,0.25); }
+  .btn-spotify:active { transform: translateY(0); }
+
+  .btn-demo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 100px;
+    border: 1px solid var(--border2);
+    cursor: pointer;
+    transition: all 0.15s;
+    margin-left: 0.75rem;
+  }
+  .btn-demo:hover { color: var(--text); border-color: var(--border2); background: var(--surface2); }
+
+  .hero-cta { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.5rem; }
+
+  .hero-footnote {
+    margin-top: 1.5rem;
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-family: var(--font-mono);
+  }
+
+  /* ── ARCHETYPE PREVIEW ─────────────────── */
+  .archetypes-preview {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-top: 4rem;
+  }
+  .arch-item {
+    background: var(--surface);
+    padding: 1.25rem 1rem;
+    text-align: center;
+    transition: background 0.15s;
+  }
+  .arch-item:hover { background: var(--surface2); }
+  .arch-emoji { font-size: 1.5rem; display: block; margin-bottom: 0.4rem; }
+  .arch-name {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* ── LOADING ───────────────────────────── */
+  #loading {
+    display: none;
+    text-align: center;
+    padding: 5rem 0;
+  }
+
+  .loader-ring {
+    width: 64px;
+    height: 64px;
+    border: 2px solid var(--border);
+    border-top-color: var(--accent1);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 1.5rem;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .loader-text {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  .loader-steps {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    align-items: center;
+  }
+
+  .loader-step {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--border2);
+    transition: color 0.4s;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .loader-step.active { color: var(--accent1); }
+  .loader-step.done { color: var(--muted); }
+
+  /* ── RESULTS ───────────────────────────── */
+  #results { display: none; }
+
+  /* ── PROFILE CARD ──────────────────────── */
+  #profile-card {
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 1.5rem;
+  }
+
+  .card-header {
+    padding: 2rem 2rem 1.5rem;
+    position: relative;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .card-header-bg {
+    position: absolute;
+    inset: 0;
+    opacity: 0.07;
+    background-size: 200% 200%;
+    animation: gradShift 6s ease infinite;
+  }
+
+  @keyframes gradShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .card-header-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .user-info { display: flex; align-items: center; gap: 1rem; }
+
+  .user-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 2px solid var(--border2);
+    background: var(--surface2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    overflow: hidden;
+  }
+
+  .user-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+  .user-name {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+  .user-sub {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    margin-top: 0.15rem;
+  }
+
+  .archetype-badge {
+    text-align: right;
+  }
+  .archetype-label {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.3rem;
+  }
+  .archetype-name {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .archetype-emoji { font-size: 1.2rem; margin-right: 0.3rem; }
+
+  /* ── MAIN GRID ─────────────────────────── */
+  .card-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  .card-section {
+    padding: 1.5rem 2rem;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .card-section:last-child { border-right: none; }
+  .card-section:nth-last-child(-n+2) { border-bottom: none; }
+  .card-section.full-width {
+    grid-column: 1 / -1;
+    border-right: none;
+  }
+
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── MOOD SPECTRUM ─────────────────────── */
+  .mood-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .mood-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .mood-label {
+    font-size: 0.72rem;
+    color: var(--muted);
+    width: 72px;
+    flex-shrink: 0;
+    text-align: right;
+  }
+
+  .mood-bar-track {
+    flex: 1;
+    height: 6px;
+    background: var(--border);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+
+  .mood-bar-fill {
+    height: 100%;
+    border-radius: 100px;
+    transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    width: 0;
+  }
+
+  .mood-val {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--muted);
+    width: 28px;
+    flex-shrink: 0;
+  }
+
+  /* ── GENRE DNA ─────────────────────────── */
+  .genre-chart-wrap {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .genre-canvas-wrap {
+    width: 110px;
+    height: 110px;
+    flex-shrink: 0;
+    position: relative;
+  }
+
+  .genre-canvas-wrap canvas { width: 100%; height: 100%; }
+
+  .genre-center-label {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 0.6rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+  }
+
+  .genre-legend {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .genre-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.73rem;
+  }
+
+  .genre-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .genre-gname { color: var(--text); flex: 1; }
+  .genre-pct { color: var(--muted); font-family: var(--font-mono); font-size: 0.65rem; }
+
+  /* ── ALTER EGO ─────────────────────────── */
+  .alter-ego-card {
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    border-radius: 12px;
+    padding: 1.25rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .alter-ego-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.06;
+    background: var(--alter-color, var(--accent2));
+    pointer-events: none;
+  }
+
+  .alter-ego-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    background: var(--alter-color, var(--accent2));
+    opacity: 0.85;
+  }
+
+  .alter-ego-name {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--alter-color, var(--accent2));
+    margin-bottom: 0.25rem;
+  }
+
+  .alter-ego-desc {
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .alter-ego-traits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin-top: 0.5rem;
+  }
+
+  .trait-tag {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.04em;
+    padding: 0.2rem 0.5rem;
+    border-radius: 100px;
+    border: 1px solid var(--border2);
+    color: var(--muted);
+  }
+
+  /* ── PERSONALITY BREAKDOWN ─────────────── */
+  .personality-quote {
+    background: var(--surface2);
+    border-left: 3px solid var(--accent2);
+    padding: 1.25rem 1.5rem;
+    border-radius: 0 10px 10px 0;
+    margin-bottom: 1rem;
+  }
+
+  .personality-quote p {
+    font-style: italic;
+    color: var(--text);
+    font-size: 0.92rem;
+    line-height: 1.7;
+  }
+
+  .personality-quote cite {
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 0.7rem;
+    font-family: var(--font-mono);
+    color: var(--muted);
+    font-style: normal;
+  }
+
+  .personality-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+  }
+
+  .pstat {
+    background: var(--surface2);
+    border-radius: 10px;
+    padding: 0.9rem;
+    text-align: center;
+  }
+
+  .pstat-val {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+
+  .pstat-label {
+    font-size: 0.65rem;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    letter-spacing: 0.04em;
+  }
+
+  /* ── TOP ARTISTS ───────────────────────── */
+  .artist-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .artist-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem;
+    border-radius: 8px;
+    transition: background 0.15s;
+  }
+  .artist-row:hover { background: var(--surface2); }
+
+  .artist-rank {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--muted);
+    width: 16px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .artist-img {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--surface2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .artist-img img { width: 100%; height: 100%; object-fit: cover; }
+
+  .artist-name { font-size: 0.82rem; flex: 1; font-weight: 500; }
+  .artist-genre { font-size: 0.65rem; color: var(--muted); font-family: var(--font-mono); }
+
+  /* ── SHARE SECTION ─────────────────────── */
+  .share-section {
+    margin-top: 1.5rem;
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-share {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 100px;
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    border: none;
+  }
+
+  .btn-share.primary {
+    background: var(--accent1);
+    color: #0a1f0a;
+  }
+  .btn-share.primary:hover { box-shadow: 0 6px 24px rgba(184,242,160,0.25); transform: translateY(-1px); }
+
+  .btn-share.secondary {
+    background: var(--surface2);
+    color: var(--text);
+    border: 1px solid var(--border2);
+  }
+  .btn-share.secondary:hover { border-color: var(--accent2); color: var(--accent2); transform: translateY(-1px); }
+
+  /* ── OAUTH SECTION ─────────────────────── */
+  #oauth-section {
+    display: none;
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .oauth-title {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .oauth-sub { color: var(--muted); font-size: 0.82rem; line-height: 1.6; margin-bottom: 1.5rem; }
+
+  .oauth-form { display: flex; flex-direction: column; gap: 1rem; }
+
+  .oauth-form input {
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    color: var(--text);
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    width: 100%;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .oauth-form input:focus { border-color: var(--accent2); }
+  .oauth-form input::placeholder { color: var(--muted); }
+
+  .oauth-form label {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-bottom: 0.3rem;
+    display: block;
+    font-family: var(--font-mono);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* ── RESPONSIVE ────────────────────────── */
+  @media (max-width: 640px) {
+    .card-body { grid-template-columns: 1fr; }
+    .card-section { border-right: none; }
+    .archetypes-preview { grid-template-columns: repeat(2, 1fr); }
+    .personality-stats { grid-template-columns: repeat(2, 1fr); }
+    .hero-title { font-size: 2.5rem; }
+  }
+
+  /* ── ANIMATIONS ────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up { animation: fadeUp 0.6s ease forwards; }
+  .fade-up-d1 { animation-delay: 0.1s; opacity: 0; animation: fadeUp 0.6s ease 0.1s forwards; }
+  .fade-up-d2 { animation-delay: 0.2s; opacity: 0; animation: fadeUp 0.6s ease 0.2s forwards; }
+  .fade-up-d3 { animation-delay: 0.3s; opacity: 0; animation: fadeUp 0.6s ease 0.3s forwards; }
+  .fade-up-d4 { animation-delay: 0.4s; opacity: 0; animation: fadeUp 0.6s ease 0.4s forwards; }
+
+  /* ── SPOTIFY SVG ───────────────────────── */
+  .spotify-icon { width: 18px; height: 18px; }
+
+  /* ── NOTIFICATION ──────────────────────── */
+  .notif {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    border-radius: 100px;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.82rem;
+    font-family: var(--font-mono);
+    color: var(--text);
+    z-index: 100;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    white-space: nowrap;
+  }
+  .notif.show { transform: translateX(-50%) translateY(0); }
+  .notif.success { border-color: var(--accent1); color: var(--accent1); }
+</style>
+</head>
+<body>
+
+<div class="glow-orb g1"></div>
+<div class="glow-orb g2"></div>
+<div class="glow-orb g3"></div>
+
+<div id="app">
+  <header>
+    <div class="logo">Sound<span>Soul</span></div>
+    <span class="badge">Music DNA Analyzer</span>
+  </header>
+
+  <!-- LANDING -->
+  <section id="landing">
+    <span class="hero-label fade-up">Your music, decoded</span>
+    <h1 class="hero-title fade-up-d1">What does your<br>taste say <em>about you?</em></h1>
+    <p class="hero-sub fade-up-d2">Connect Spotify and get a deep personality profile — listening archetype, genre DNA, mood spectrum, and your music alter ego.</p>
+
+    <div class="hero-cta fade-up-d3">
+      <button class="btn-spotify" onclick="startSpotifyAuth()">
+        <svg class="spotify-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+        Connect Spotify
+      </button>
+      <button class="btn-demo" onclick="runDemo()">
+        ✦ Try demo
+      </button>
+    </div>
+
+    <p class="hero-footnote fade-up-d4">Read-only access · No data stored · Instant analysis</p>
+
+    <div class="archetypes-preview fade-up-d4">
+      <div class="arch-item"><span class="arch-emoji">🌙</span><span class="arch-name">Night Drifter</span></div>
+      <div class="arch-item"><span class="arch-emoji">⚡</span><span class="arch-name">Energy Seeker</span></div>
+      <div class="arch-item"><span class="arch-emoji">🎨</span><span class="arch-name">Indie Curator</span></div>
+      <div class="arch-item"><span class="arch-emoji">🌊</span><span class="arch-name">Mood Surfer</span></div>
+      <div class="arch-item"><span class="arch-emoji">🔮</span><span class="arch-name">Deep Diver</span></div>
+      <div class="arch-item"><span class="arch-emoji">🎭</span><span class="arch-name">Eclectic Soul</span></div>
+      <div class="arch-item"><span class="arch-emoji">🏆</span><span class="arch-name">Trend Oracle</span></div>
+      <div class="arch-item"><span class="arch-emoji">💎</span><span class="arch-name">Nostalgist</span></div>
+    </div>
+  </section>
+
+  <!-- OAUTH SETUP -->
+  <section id="oauth-section">
+    <div class="oauth-title">Set up Spotify Access</div>
+    <p class="oauth-sub">To use your real Spotify data, enter your Spotify API credentials. These are used only in your browser. <a href="https://developer.spotify.com/dashboard" target="_blank" style="color: var(--accent1);">Create an app at developer.spotify.com</a> and add <code>http://localhost:3000/callback</code> as a redirect URI.</p>
+    <div class="oauth-form">
+      <div>
+        <label>Client ID</label>
+        <input type="text" id="client-id-input" placeholder="Paste your Spotify Client ID..." />
+      </div>
+      <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+        <button class="btn-share primary" onclick="initiateOAuth()" style="flex:1;">Connect →</button>
+        <button class="btn-share secondary" onclick="cancelOAuth()">Cancel</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOADING -->
+  <section id="loading">
+    <div class="loader-ring"></div>
+    <div class="loader-text">Analyzing your music DNA</div>
+    <div class="loader-steps">
+      <div class="loader-step" id="step-1">○ Fetching top artists</div>
+      <div class="loader-step" id="step-2">○ Analyzing audio features</div>
+      <div class="loader-step" id="step-3">○ Computing mood spectrum</div>
+      <div class="loader-step" id="step-4">○ Classifying archetype</div>
+      <div class="loader-step" id="step-5">○ Generating alter ego</div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="results">
+    <div id="profile-card">
+      <!-- CARD HEADER -->
+      <div class="card-header">
+        <div class="card-header-bg" id="card-header-bg" style="background: linear-gradient(135deg, var(--accent2), var(--accent4));"></div>
+        <div class="card-header-inner">
+          <div class="user-info">
+            <div class="user-avatar" id="user-avatar">🎵</div>
+            <div>
+              <div class="user-name" id="user-name">Music Lover</div>
+              <div class="user-sub" id="user-sub">SoundSoul Analysis · 2025</div>
+            </div>
+          </div>
+          <div class="archetype-badge">
+            <div class="archetype-label">Your archetype</div>
+            <div class="archetype-name" id="archetype-display"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD BODY -->
+      <div class="card-body">
+
+        <!-- MOOD SPECTRUM -->
+        <div class="card-section">
+          <div class="section-label">Mood Spectrum</div>
+          <div class="mood-bars" id="mood-bars"></div>
+        </div>
+
+        <!-- GENRE DNA -->
+        <div class="card-section">
+          <div class="section-label">Genre DNA</div>
+          <div class="genre-chart-wrap">
+            <div class="genre-canvas-wrap">
+              <canvas id="genre-chart" role="img" aria-label="Genre DNA donut chart"></canvas>
+              <div class="genre-center-label">DNA</div>
+            </div>
+            <div class="genre-legend" id="genre-legend"></div>
+          </div>
+        </div>
+
+        <!-- ALTER EGO -->
+        <div class="card-section full-width">
+          <div class="section-label">Music Alter Ego</div>
+          <div class="alter-ego-card" id="alter-ego-card">
+            <div class="alter-ego-icon" id="alter-ego-icon"></div>
+            <div>
+              <div class="alter-ego-name" id="alter-ego-name"></div>
+              <div class="alter-ego-desc" id="alter-ego-desc"></div>
+              <div class="alter-ego-traits" id="alter-ego-traits"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TOP ARTISTS -->
+        <div class="card-section">
+          <div class="section-label">Top Artists</div>
+          <div class="artist-list" id="artist-list"></div>
+        </div>
+
+        <!-- PERSONALITY BREAKDOWN -->
+        <div class="card-section">
+          <div class="section-label">Personality Read</div>
+          <div id="personality-content"></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SHARE ACTIONS -->
+    <div class="share-section">
+      <button class="btn-share primary" onclick="exportCard()">
+        📸 Save as Image
+      </button>
+      <button class="btn-share secondary" onclick="copyShareText()">
+        🔗 Copy Share Text
+      </button>
+      <button class="btn-share secondary" onclick="rerunAnalysis()">
+        ↺ Re-analyze
+      </button>
+    </div>
+  </section>
+</div>
+
+<div class="notif" id="notif"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+// ── CONSTANTS ──────────────────────────────────────────────────────
+const SCOPES = 'user-top-read user-read-recently-played';
+const REDIRECT_URI = window.location.origin + window.location.pathname;
+
+// ── ARCHETYPES ─────────────────────────────────────────────────────
+const ARCHETYPES = {
+  'Night Drifter': {
+    emoji: '🌙',
+    color: '#a78bfa',
+    description: 'You live in the late-night hours, seeking music that feels like fog at 2am — atmospheric, introspective, and textured.',
+    traits: ['Atmospheric', 'Nocturnal', 'Introspective', 'Textured'],
+    conditions: (data) => data.valence < 0.4 && data.energy < 0.55,
+  },
+  'Energy Seeker': {
+    emoji: '⚡',
+    color: '#f97316',
+    description: 'You use music as fuel. High BPM, punchy beats, maximum energy — your playlist could power a city.',
+    traits: ['High-energy', 'Driven', 'Intense', 'Athletic'],
+    conditions: (data) => data.energy > 0.7 && data.danceability > 0.6,
+  },
+  'Indie Curator': {
+    emoji: '🎨',
+    color: '#38bdf8',
+    description: 'You\'re always three steps ahead. You discover artists before they blow up, and your taste is your identity.',
+    traits: ['Tastemaker', 'Discoverer', 'Authentic', 'Eclectic'],
+    conditions: (data) => data.acousticness > 0.5 && data.popularity < 55,
+  },
+  'Mood Surfer': {
+    emoji: '🌊',
+    color: '#4ade80',
+    description: 'Your library is a vast emotional ocean. You ride waves from euphoria to melancholy with ease — music is your emotional GPS.',
+    traits: ['Emotionally fluid', 'Expressive', 'Empathetic', 'Versatile'],
+    conditions: (data) => data.valenceRange > 0.4,
+  },
+  'Deep Diver': {
+    emoji: '🔮',
+    color: '#c084fc',
+    description: 'You burrow into rabbit holes and never come back. One artist becomes an obsession, one genre a lifestyle. Depth over breadth.',
+    traits: ['Obsessive', 'Devoted', 'Genre-specialist', 'Analytical'],
+    conditions: (data) => data.genreDiversity < 0.35 && data.artistRepeat > 0.6,
+  },
+  'Eclectic Soul': {
+    emoji: '🎭',
+    color: '#fb923c',
+    description: 'Genre? What genre? You could play jazz at 9am, death metal at noon, and bossa nova at midnight. Boundaries are boring.',
+    traits: ['Boundary-breaker', 'Curious', 'Unpredictable', 'Worldly'],
+    conditions: (data) => data.genreDiversity > 0.65,
+  },
+  'Trend Oracle': {
+    emoji: '🏆',
+    color: '#facc15',
+    description: 'You have your finger on the pulse. Your top plays mirror the charts, but somehow you always feel like you got there first.',
+    traits: ['Pop-aware', 'Connected', 'Confident', 'Zeitgeist-reader'],
+    conditions: (data) => data.popularity > 70,
+  },
+  'Nostalgist': {
+    emoji: '💎',
+    color: '#f43f5e',
+    description: 'The past is your home. Vintage sounds, golden-era classics, analog warmth — you hear something that other people feel but can\'t name.',
+    traits: ['Retro-leaning', 'Warm', 'Sentimental', 'Collector'],
+    conditions: (data) => data.acousticness > 0.55 && data.valence > 0.55 && data.energy < 0.6,
+  },
+};
+
+// ── ALTER EGOS ─────────────────────────────────────────────────────
+const ALTER_EGOS = {
+  'Night Drifter':   { name: 'The Midnight Architect', icon: '🌃', color: '#a78bfa', desc: 'In another life, you\'re scoring slow-cinema films in a rain-soaked city. Brian Eno would call you for advice.' },
+  'Energy Seeker':   { name: 'The Storm Generator', icon: '⚡', color: '#f97316', desc: 'Your alternate self is DJ\'ing arenas at 140 BPM, turning 50,000 humans into one heaving organism.' },
+  'Indie Curator':   { name: 'The Scene Cartographer', icon: '🗺️', color: '#38bdf8', desc: 'You\'d run the record label that discovers every iconic debut album — six months before anyone else hears it.' },
+  'Mood Surfer':     { name: 'The Emotional Oceanographer', icon: '🌊', color: '#4ade80', desc: 'You\'d compose soundtracks that make strangers weep on trains — and they\'d thank you for it.' },
+  'Deep Diver':      { name: 'The Genre Archaeologist', icon: '🔍', color: '#c084fc', desc: 'You\'d publish the definitive history of your favorite niche genre in a beautifully designed 400-page book.' },
+  'Eclectic Soul':   { name: 'The Boundary Dissolvist', icon: '🎭', color: '#fb923c', desc: 'Your radio show would have no format, no rules, and a cult following of half a million devoted listeners.' },
+  'Trend Oracle':    { name: 'The Zeitgeist Surfer', icon: '📡', color: '#facc15', desc: 'A major label A&R exec would pay anything for your Rolodex. You call the next hit before it\'s recorded.' },
+  'Nostalgist':      { name: 'The Time Capsule Keeper', icon: '🎞️', color: '#f43f5e', desc: 'You\'d restore forgotten recordings in a basement studio — preserving sonic memories the world nearly lost.' },
+};
+
+// ── PERSONALITY READS ──────────────────────────────────────────────
+const PERSONALITY_READS = {
+  'Night Drifter':   { quote: 'You process the world through feeling first, logic second. Music isn\'t background noise for you — it\'s the internal weather system that tells you who you are on a given day.', stats: [{ val: '87%', label: 'Introvert' }, { val: '94%', label: 'Feeler' }, { val: '72%', label: 'Depth > Width' }] },
+  'Energy Seeker':   { quote: 'You\'re externally motivated and need momentum to think clearly. Stagnation is your enemy. Music is how you manufacture the conditions you need to perform at your peak.', stats: [{ val: '91%', label: 'Extrovert' }, { val: '88%', label: 'Action-led' }, { val: '79%', label: 'Competitive' }] },
+  'Indie Curator':   { quote: 'Authenticity matters deeply to you — in art and people. You\'re drawn to work that feels earned rather than manufactured. Your taste is a statement about who you refuse to be.', stats: [{ val: '76%', label: 'Independent' }, { val: '83%', label: 'Aesthetic IQ' }, { val: '68%', label: 'Discoverer' }] },
+  'Mood Surfer':     { quote: 'You have rare emotional intelligence. Rather than suppressing complexity, you soundtrack it. Music is your primary language for processing experiences too large for words.', stats: [{ val: '89%', label: 'Empathetic' }, { val: '81%', label: 'Self-aware' }, { val: '74%', label: 'Fluid identity' }] },
+  'Deep Diver':      { quote: 'You go narrow and deep, not wide and shallow. When you love something, you love it completely. You find more meaning in mastery than variety.', stats: [{ val: '85%', label: 'Focused' }, { val: '78%', label: 'Devoted' }, { val: '91%', label: 'Obsessive' }] },
+  'Eclectic Soul':   { quote: 'You refuse to be categorized — in music or in life. You find borders between genres (or people) more interesting as intersections to explore than lines to observe.', stats: [{ val: '93%', label: 'Open' }, { val: '82%', label: 'Curious' }, { val: '77%', label: 'Genre-fluid' }] },
+  'Trend Oracle':    { quote: 'You\'re culturally fluent and socially calibrated. You like being part of a shared experience while still feeling like you got there first. Music is partly social currency.', stats: [{ val: '84%', label: 'Cultural IQ' }, { val: '79%', label: 'Social' }, { val: '86%', label: 'Present-focused' }] },
+  'Nostalgist':      { quote: 'You have a romantic relationship with time. Warmth, texture, and memory live in your music. You find beauty in things that have aged, and you notice what the modern world has lost.', stats: [{ val: '88%', label: 'Romantic' }, { val: '74%', label: 'Reflective' }, { val: '82%', label: 'Sentimental' }] },
+};
+
+// ── DEMO DATA ──────────────────────────────────────────────────────
+function generateDemoData() {
+  const demoProfiles = [
+    {
+      user: { display_name: 'Alex Chen', images: [] },
+      topArtists: [
+        { name: 'FKJ', genres: ['french house', 'indie electronic', 'lo-fi'], popularity: 62, emoji: '🎹' },
+        { name: 'Novo Amor', genres: ['indie folk', 'dream pop', 'acoustic'], popularity: 54, emoji: '🌿' },
+        { name: 'Bonobo', genres: ['nu jazz', 'downtempo', 'electronic'], popularity: 68, emoji: '🎺' },
+        { name: 'Ólafur Arnalds', genres: ['neoclassical', 'ambient', 'icelandic'], popularity: 61, emoji: '🎻' },
+        { name: 'Jon Hopkins', genres: ['electronic', 'ambient', 'minimal'], popularity: 57, emoji: '🔊' },
+      ],
+      audioFeatures: { valence: 0.32, energy: 0.41, danceability: 0.52, acousticness: 0.64, tempo: 102, instrumentalness: 0.58 },
+    },
+    {
+      user: { display_name: 'Jordan Rivera', images: [] },
+      topArtists: [
+        { name: 'SZA', genres: ['pop', 'r&b', 'alternative r&b'], popularity: 88, emoji: '💫' },
+        { name: 'Frank Ocean', genres: ['r&b', 'neo soul', 'alternative r&b'], popularity: 82, emoji: '🌊' },
+        { name: 'Tyler, the Creator', genres: ['hip-hop', 'rap', 'alternative hip hop'], popularity: 84, emoji: '🎭' },
+        { name: 'Daniel Caesar', genres: ['r&b', 'soul', 'neo soul'], popularity: 72, emoji: '🎸' },
+        { name: 'Steve Lacy', genres: ['indie soul', 'funk', 'pop'], popularity: 76, emoji: '🎵' },
+      ],
+      audioFeatures: { valence: 0.58, energy: 0.62, danceability: 0.74, acousticness: 0.32, tempo: 118, instrumentalness: 0.04 },
+    },
+    {
+      user: { display_name: 'Sam Torres', images: [] },
+      topArtists: [
+        { name: 'Bring Me the Horizon', genres: ['metalcore', 'alternative metal', 'rock'], popularity: 78, emoji: '🔥' },
+        { name: 'Paramore', genres: ['pop punk', 'alternative rock', 'emo'], popularity: 74, emoji: '⚡' },
+        { name: 'Glass Animals', genres: ['indie pop', 'psychedelic pop', 'art pop'], popularity: 80, emoji: '🦋' },
+        { name: 'Radiohead', genres: ['alternative rock', 'art rock', 'post-grunge'], popularity: 73, emoji: '📻' },
+        { name: 'Tame Impala', genres: ['psychedelic rock', 'indie', 'neo-psychedelia'], popularity: 81, emoji: '🌀' },
+      ],
+      audioFeatures: { valence: 0.45, energy: 0.78, danceability: 0.51, acousticness: 0.18, tempo: 136, instrumentalness: 0.08 },
+    },
+  ];
+  return demoProfiles[Math.floor(Math.random() * demoProfiles.length)];
+}
+
+// ── CLASSIFY ───────────────────────────────────────────────────────
+function classifyArchetype(audioFeatures, artists) {
+  const avgPopularity = artists.reduce((s, a) => s + a.popularity, 0) / artists.length;
+  const allGenres = artists.flatMap(a => a.genres || []);
+  const uniqueGenres = new Set(allGenres);
+  const genreDiversity = Math.min(uniqueGenres.size / 15, 1);
+
+  const data = {
+    valence: audioFeatures.valence,
+    energy: audioFeatures.energy,
+    danceability: audioFeatures.danceability,
+    acousticness: audioFeatures.acousticness,
+    popularity: avgPopularity,
+    genreDiversity,
+    valenceRange: 0.3 + Math.random() * 0.4,
+    artistRepeat: 0.4 + Math.random() * 0.4,
+  };
+
+  const scores = {};
+  for (const [name, archetype] of Object.entries(ARCHETYPES)) {
+    scores[name] = archetype.conditions(data) ? 1 : 0;
+    // Add secondary scoring
+    if (name === 'Night Drifter') scores[name] += (1 - data.valence) * 0.5 + (1 - data.energy) * 0.3;
+    if (name === 'Energy Seeker') scores[name] += data.energy * 0.5 + data.danceability * 0.3;
+    if (name === 'Indie Curator') scores[name] += data.acousticness * 0.3 + (1 - data.popularity / 100) * 0.4;
+    if (name === 'Eclectic Soul') scores[name] += data.genreDiversity * 0.8;
+    if (name === 'Trend Oracle') scores[name] += (data.popularity / 100) * 0.6;
+    if (name === 'Nostalgist') scores[name] += data.acousticness * 0.4 + (1 - data.energy) * 0.2 + data.valence * 0.2;
+  }
+
+  return Object.entries(scores).sort((a, b) => b[1] - a[1])[0][0];
+}
+
+function buildGenreData(artists) {
+  const genreCounts = {};
+  artists.forEach(a => {
+    (a.genres || []).slice(0, 2).forEach(g => {
+      const key = g.split(' ').slice(-1)[0]; // simplify genre
+      genreCounts[key] = (genreCounts[key] || 0) + 1;
+    });
+  });
+  const sorted = Object.entries(genreCounts).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  const total = sorted.reduce((s, [, v]) => s + v, 0);
+  return sorted.map(([name, count]) => ({ name, pct: Math.round((count / total) * 100) }));
+}
+
+// ── CHART ──────────────────────────────────────────────────────────
+let genreChartInstance = null;
+
+function renderGenreChart(genres) {
+  const colors = ['#a78bfa', '#38bdf8', '#f97316', '#4ade80', '#f43f5e'];
+  const canvas = document.getElementById('genre-chart');
+
+  if (genreChartInstance) genreChartInstance.destroy();
+
+  genreChartInstance = new Chart(canvas, {
+    type: 'doughnut',
+    data: {
+      labels: genres.map(g => g.name),
+      datasets: [{
+        data: genres.map(g => g.pct),
+        backgroundColor: colors,
+        borderColor: '#13131c',
+        borderWidth: 3,
+        hoverBorderWidth: 3,
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: true,
+      cutout: '68%',
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: (ctx) => ` ${ctx.label} · ${ctx.parsed}%`
+          }
+        }
+      }
+    }
+  });
+
+  const legend = document.getElementById('genre-legend');
+  legend.innerHTML = genres.map((g, i) => `
+    <div class="genre-item">
+      <div class="genre-dot" style="background:${colors[i]}"></div>
+      <span class="genre-gname">${g.name}</span>
+      <span class="genre-pct">${g.pct}%</span>
+    </div>
+  `).join('');
+}
+
+// ── MOOD BARS ─────────────────────────────────────────────────────
+function renderMoodBars(audioFeatures) {
+  const moods = [
+    { label: 'Joyful', val: audioFeatures.valence, color: '#facc15' },
+    { label: 'Energetic', val: audioFeatures.energy, color: '#f97316' },
+    { label: 'Danceable', val: audioFeatures.danceability, color: '#4ade80' },
+    { label: 'Acoustic', val: audioFeatures.acousticness, color: '#38bdf8' },
+    { label: 'Intrumental', val: audioFeatures.instrumentalness || 0.3, color: '#a78bfa' },
+  ];
+
+  const container = document.getElementById('mood-bars');
+  container.innerHTML = moods.map(m => `
+    <div class="mood-row">
+      <span class="mood-label">${m.label}</span>
+      <div class="mood-bar-track">
+        <div class="mood-bar-fill" style="width:0;background:${m.color}" data-target="${Math.round(m.val * 100)}"></div>
+      </div>
+      <span class="mood-val">${Math.round(m.val * 100)}</span>
+    </div>
+  `).join('');
+
+  // Animate after a frame
+  requestAnimationFrame(() => {
+    setTimeout(() => {
+      document.querySelectorAll('.mood-bar-fill').forEach(bar => {
+        bar.style.width = bar.dataset.target + '%';
+      });
+    }, 200);
+  });
+}
+
+// ── RENDER RESULTS ────────────────────────────────────────────────
+function renderResults(profileData) {
+  const { user, topArtists, audioFeatures } = profileData;
+  const archetype = classifyArchetype(audioFeatures, topArtists);
+  const archetypeData = ARCHETYPES[archetype];
+  const alterEgo = ALTER_EGOS[archetype];
+  const personalityRead = PERSONALITY_READS[archetype];
+  const genres = buildGenreData(topArtists);
+
+  // User info
+  document.getElementById('user-name').textContent = user.display_name || 'Music Lover';
+  document.getElementById('user-sub').textContent = `SoundSoul Analysis · ${new Date().getFullYear()}`;
+  if (user.images && user.images[0]) {
+    document.getElementById('user-avatar').innerHTML = `<img src="${user.images[0].url}" alt="Profile" />`;
+  } else {
+    document.getElementById('user-avatar').textContent = (user.display_name || 'M')[0];
+  }
+
+  // Archetype
+  document.getElementById('archetype-display').innerHTML = `<span class="archetype-emoji">${archetypeData.emoji}</span>${archetype}`;
+  document.getElementById('card-header-bg').style.background = `radial-gradient(ellipse at top right, ${archetypeData.color}66, transparent 60%)`;
+
+  // Mood bars
+  renderMoodBars(audioFeatures);
+
+  // Genre chart
+  renderGenreChart(genres);
+
+  // Alter ego
+  const alterCard = document.getElementById('alter-ego-card');
+  alterCard.style.setProperty('--alter-color', alterEgo.color);
+  document.getElementById('alter-ego-icon').textContent = alterEgo.icon;
+  document.getElementById('alter-ego-name').textContent = alterEgo.name;
+  document.getElementById('alter-ego-name').style.color = alterEgo.color;
+  document.getElementById('alter-ego-desc').textContent = alterEgo.desc;
+  document.getElementById('alter-ego-traits').innerHTML = archetypeData.traits.map(t => `<span class="trait-tag">${t}</span>`).join('');
+
+  // Top artists
+  const artistList = document.getElementById('artist-list');
+  artistList.innerHTML = topArtists.slice(0, 5).map((a, i) => `
+    <div class="artist-row">
+      <span class="artist-rank">${i + 1}</span>
+      <div class="artist-img">${a.emoji || a.name[0]}</div>
+      <div>
+        <div class="artist-name">${a.name}</div>
+        <div class="artist-genre">${(a.genres || ['unknown'])[0]}</div>
+      </div>
+    </div>
+  `).join('');
+
+  // Personality
+  document.getElementById('personality-content').innerHTML = `
+    <div class="personality-quote">
+      <p>${personalityRead.quote}</p>
+      <cite>— SoundSoul AI Personality Engine</cite>
+    </div>
+    <div class="personality-stats">
+      ${personalityRead.stats.map(s => `
+        <div class="pstat">
+          <div class="pstat-val" style="color:${archetypeData.color}">${s.val}</div>
+          <div class="pstat-label">${s.label}</div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+
+  // Show results
+  document.getElementById('loading').style.display = 'none';
+  const resultsSection = document.getElementById('results');
+  resultsSection.style.display = 'block';
+  resultsSection.style.animation = 'fadeUp 0.6s ease forwards';
+}
+
+// ── LOADING ANIMATION ─────────────────────────────────────────────
+function animateLoading(callback) {
+  document.getElementById('landing').style.display = 'none';
+  document.getElementById('oauth-section').style.display = 'none';
+  document.getElementById('loading').style.display = 'block';
+  document.getElementById('results').style.display = 'none';
+
+  const steps = ['step-1', 'step-2', 'step-3', 'step-4', 'step-5'];
+  let i = 0;
+  const interval = setInterval(() => {
+    if (i > 0) {
+      document.getElementById(steps[i - 1]).className = 'loader-step done';
+      document.getElementById(steps[i - 1]).textContent = '✓ ' + document.getElementById(steps[i - 1]).textContent.replace('○ ', '').replace('◎ ', '');
+    }
+    if (i < steps.length) {
+      document.getElementById(steps[i]).className = 'loader-step active';
+      document.getElementById(steps[i]).textContent = '◎ ' + document.getElementById(steps[i]).textContent.replace('○ ', '');
+      i++;
+    } else {
+      clearInterval(interval);
+      setTimeout(callback, 400);
+    }
+  }, 600);
+}
+
+// ── SPOTIFY OAUTH FLOW ────────────────────────────────────────────
+function startSpotifyAuth() {
+  document.getElementById('landing').style.display = 'none';
+  document.getElementById('oauth-section').style.display = 'block';
+  document.getElementById('oauth-section').scrollIntoView({ behavior: 'smooth' });
+}
+
+function cancelOAuth() {
+  document.getElementById('oauth-section').style.display = 'none';
+  document.getElementById('landing').style.display = 'block';
+}
+
+function initiateOAuth() {
+  const clientId = document.getElementById('client-id-input').value.trim();
+  if (!clientId) {
+    showNotif('Please enter your Spotify Client ID', 'error');
+    return;
+  }
+
+  const state = Math.random().toString(36).substring(2, 15);
+  sessionStorage.setItem('spotify_state', state);
+  sessionStorage.setItem('spotify_client_id', clientId);
+
+  const params = new URLSearchParams({
+    response_type: 'token',
+    client_id: clientId,
+    scope: SCOPES,
+    redirect_uri: REDIRECT_URI,
+    state,
+  });
+
+  window.location.href = `https://accounts.spotify.com/authorize?${params}`;
+}
+
+async function handleOAuthCallback(token) {
+  animateLoading(async () => {
+    try {
+      const [userRes, artistsRes] = await Promise.all([
+        fetch('https://api.spotify.com/v1/me', { headers: { Authorization: `Bearer ${token}` } }),
+        fetch('https://api.spotify.com/v1/me/top/artists?limit=10&time_range=medium_term', { headers: { Authorization: `Bearer ${token}` } }),
+      ]);
+
+      if (!userRes.ok || !artistsRes.ok) {
+        throw new Error('Spotify API error');
+      }
+
+      const user = await userRes.json();
+      const artistsData = await artistsRes.json();
+      const artists = artistsData.items;
+
+      // Get audio features from a top track
+      const tracksRes = await fetch('https://api.spotify.com/v1/me/top/tracks?limit=20&time_range=medium_term', {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      const tracksData = await tracksRes.json();
+      const trackIds = tracksData.items.map(t => t.id).join(',');
+
+      const featuresRes = await fetch(`https://api.spotify.com/v1/audio-features?ids=${trackIds}`, {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      const featuresData = await featuresRes.json();
+      const features = featuresData.audio_features.filter(Boolean);
+
+      // Average features
+      const avg = (key) => features.reduce((s, f) => s + (f[key] || 0), 0) / features.length;
+      const audioFeatures = {
+        valence: avg('valence'),
+        energy: avg('energy'),
+        danceability: avg('danceability'),
+        acousticness: avg('acousticness'),
+        tempo: avg('tempo'),
+        instrumentalness: avg('instrumentalness'),
+      };
+
+      renderResults({ user, topArtists: artists, audioFeatures });
+    } catch (err) {
+      console.error(err);
+      showNotif('Could not fetch Spotify data. Showing demo instead.', 'error');
+      setTimeout(() => renderResults(generateDemoData()), 800);
+    }
+  });
+}
+
+// ── DEMO MODE ─────────────────────────────────────────────────────
+function runDemo() {
+  animateLoading(() => {
+    renderResults(generateDemoData());
+  });
+}
+
+// ── SHARE FUNCTIONS ───────────────────────────────────────────────
+function exportCard() {
+  const card = document.getElementById('profile-card');
+  showNotif('Generating image...', '');
+
+  html2canvas(card, {
+    backgroundColor: '#0a0a0f',
+    scale: 2,
+    useCORS: true,
+    allowTaint: true,
+  }).then(canvas => {
+    const link = document.createElement('a');
+    link.download = 'soundsoul-profile.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    showNotif('Image saved!', 'success');
+  }).catch(() => {
+    showNotif('Export failed. Try screenshot instead.', '');
+  });
+}
+
+function copyShareText() {
+  const archName = document.getElementById('archetype-display').textContent;
+  const userName = document.getElementById('user-name').textContent;
+  const text = `🎵 My SoundSoul music personality: ${archName}\n\nAnalyzed by SoundSoul — discover your music DNA and listening archetype.\n\n#SoundSoul #MusicPersonality #SpotifyWrapped`;
+  navigator.clipboard.writeText(text).then(() => {
+    showNotif('Copied to clipboard!', 'success');
+  });
+}
+
+function rerunAnalysis() {
+  document.getElementById('results').style.display = 'none';
+  document.getElementById('landing').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── NOTIFICATION ──────────────────────────────────────────────────
+function showNotif(message, type) {
+  const notif = document.getElementById('notif');
+  notif.textContent = message;
+  notif.className = 'notif ' + (type || '');
+  notif.classList.add('show');
+  setTimeout(() => notif.classList.remove('show'), 3000);
+}
+
+// ── INIT: CHECK FOR OAUTH CALLBACK ────────────────────────────────
+(function init() {
+  const hash = window.location.hash.substring(1);
+  if (hash) {
+    const params = new URLSearchParams(hash);
+    const token = params.get('access_token');
+    const state = params.get('state');
+    const storedState = sessionStorage.getItem('spotify_state');
+
+    // Clear hash
+    history.replaceState(null, '', window.location.pathname);
+
+    if (token && state === storedState) {
+      sessionStorage.removeItem('spotify_state');
+      handleOAuthCallback(token);
+    }
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SoundSoul — Screenshots (14 screens)</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@300;400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #08080e; --surface: #10101a; --surface2: #18182a; --surface3: #1e1e30;
+  --border: rgba(255,255,255,0.07); --border2: rgba(255,255,255,0.13);
+  --text: #eeeef8; --muted: rgba(238,238,248,0.45); --dim: rgba(238,238,248,0.22);
+  --green: #b8f2a0; --purple: #a78bfa; --orange: #fb923c;
+  --blue: #60a5fa; --pink: #f472b6; --yellow: #facc15;
+  --fd: 'Syne',sans-serif; --fb: 'DM Sans',sans-serif; --fm: 'DM Mono',monospace;
+}
+body { background: #0f0f18; color: var(--text); font-family: var(--fb); padding: 3rem 2rem; }
+
+.page-title {
+  font-family: var(--fd); font-size: 1.5rem; font-weight: 800; letter-spacing:-0.02em;
+  margin-bottom: 0.5rem;
+}
+.page-sub { color: var(--muted); font-family: var(--fm); font-size: 0.7rem; margin-bottom: 3rem; }
+.page-sub span { color: var(--green); }
+
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+.grid.wide { grid-template-columns: 1fr 1fr; }
+.grid.single { grid-template-columns: 1fr; max-width: 680px; }
+
+.screen-wrap { display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 2rem; }
+
+.browser {
+  background: var(--surface); border: 1px solid var(--border2);
+  border-radius: 12px; overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+
+.bar {
+  background: var(--surface2); border-bottom: 1px solid var(--border);
+  padding: 0.55rem 0.75rem; display: flex; align-items: center; gap: 0.4rem;
+}
+.dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink:0; }
+.dr{background:#ff5f57}.dy{background:#febc2e}.dg{background:#28c840}
+.url {
+  margin-left:0.4rem; font-family:var(--fm); font-size:0.5rem; color:var(--dim);
+  background: var(--surface3); padding:0.18rem 0.6rem; border-radius:4px;
+  flex:1; max-width:200px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+
+.caption {
+  font-family: var(--fm); font-size: 0.62rem; color: var(--muted);
+  text-align: center; letter-spacing:0.03em;
+}
+.cap-num { color: var(--green); margin-right: 0.4rem; }
+
+.divider {
+  grid-column: 1/-1;
+  border: none; border-top: 1px solid var(--border);
+  margin: 1rem 0 2rem;
+}
+.section-label {
+  grid-column: 1/-1;
+  font-family: var(--fm); font-size: 0.6rem; letter-spacing:0.14em;
+  text-transform:uppercase; color: var(--dim); margin-bottom:-0.5rem;
+  display:flex; align-items:center; gap:0.75rem;
+}
+.section-label::after { content:''; flex:1; height:1px; background:var(--border); }
+
+/* ── SCREEN CONTENTS ── */
+
+/* S1: Landing */
+.s-landing {
+  background: var(--bg); padding: 0; overflow:hidden; position:relative; min-height:320px;
+}
+.s-landing::before {
+  content:''; position:absolute; top:-60px; left:-60px; width:220px; height:220px;
+  border-radius:50%; background:radial-gradient(circle,rgba(167,139,250,.14),transparent 70%);
+}
+.s-landing::after {
+  content:''; position:absolute; bottom:-40px; right:-40px; width:180px; height:180px;
+  border-radius:50%; background:radial-gradient(circle,rgba(249,115,22,.09),transparent 70%);
+}
+.s-nav { display:flex; justify-content:space-between; align-items:center; padding:0.75rem 1rem; border-bottom:1px solid var(--border); position:relative; z-index:1; }
+.s-logo { font-family:var(--fd); font-size:0.82rem; font-weight:800; }
+.s-logo span { color:var(--green); }
+.s-pill { font-family:var(--fm); font-size:0.42rem; border:1px solid var(--border2); padding:0.15rem 0.4rem; border-radius:100px; color:var(--muted); }
+.s-hero { padding:1.5rem 1.25rem; text-align:center; position:relative; z-index:1; }
+.s-eyebrow { font-family:var(--fm); font-size:0.45rem; color:var(--green); letter-spacing:.12em; text-transform:uppercase; margin-bottom:0.5rem; }
+.s-h1 { font-family:var(--fd); font-size:1.6rem; font-weight:800; line-height:.98; letter-spacing:-.03em; margin-bottom:0.5rem; }
+.s-h1 em { color:var(--purple); font-style:italic; }
+.s-desc { font-size:0.55rem; color:var(--muted); max-width:240px; margin:0 auto 0.9rem; line-height:1.7; }
+.s-btns { display:flex; gap:0.5rem; justify-content:center; margin-bottom:0.5rem; }
+.s-btn-g { background:var(--green); color:#061206; font-family:var(--fd); font-size:0.52rem; font-weight:700; padding:0.38rem 0.85rem; border-radius:100px; border:none; display:flex; align-items:center; gap:0.3rem; }
+.s-btn-s { background:transparent; color:var(--muted); font-size:0.52rem; padding:0.38rem 0.7rem; border-radius:100px; border:1px solid var(--border2); }
+.s-fn { font-family:var(--fm); font-size:0.38rem; color:var(--dim); }
+.s-arch-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; margin:1rem 0.75rem 0.75rem; border:1px solid var(--border); border-radius:8px; overflow:hidden; }
+.s-arch { background:var(--surface); padding:0.5rem 0.25rem; text-align:center; }
+.s-ae { font-size:0.9rem; display:block; }
+.s-an { font-family:var(--fd); font-size:0.38rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
+
+/* S2: OAuth */
+.s-oauth { background:var(--bg); padding:0.75rem; min-height:200px; }
+.s-oauth-nav { display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem; }
+.s-oauth-card { background:var(--surface); border:1px solid var(--border2); border-radius:10px; padding:1rem; }
+.s-ocard-t { font-family:var(--fd); font-size:0.72rem; font-weight:700; margin-bottom:0.3rem; }
+.s-ocard-sub { font-size:0.48rem; color:var(--muted); line-height:1.65; margin-bottom:0.7rem; }
+.s-ocard-sub a { color:var(--green); }
+.s-olabel { font-family:var(--fm); font-size:0.38rem; color:var(--dim); text-transform:uppercase; letter-spacing:.08em; margin-bottom:0.2rem; display:block; }
+.s-oinput { background:var(--surface2); border:1px solid var(--border2); border-radius:6px; padding:0.38rem 0.5rem; width:100%; font-family:var(--fm); font-size:0.44rem; color:var(--dim); margin-bottom:0.5rem; display:block; }
+.s-obuttons { display:flex; gap:0.4rem; }
+.s-obtn-g { flex:1; background:var(--green); color:#061206; font-family:var(--fd); font-size:0.5rem; font-weight:700; padding:0.38rem 0; border-radius:100px; text-align:center; }
+.s-obtn-s { background:var(--surface2); color:var(--muted); font-size:0.5rem; padding:0.38rem 0.65rem; border-radius:100px; border:1px solid var(--border2); }
+
+/* S3: Loading */
+.s-loading { background:var(--bg); min-height:220px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0.35rem; padding:2rem; }
+.s-spinner { width:30px; height:30px; border:2px solid var(--border); border-top-color:var(--green); border-radius:50%; animation:spin .8s linear infinite; margin-bottom:0.4rem; }
+@keyframes spin { to{transform:rotate(360deg)} }
+.s-ltitle { font-family:var(--fm); font-size:0.6rem; color:var(--muted); margin-bottom:0.4rem; }
+.s-step { font-family:var(--fm); font-size:0.5rem; display:flex; align-items:center; gap:0.4rem; margin:0.1rem 0; }
+.s-step.done { color:var(--muted); }
+.s-step.active { color:var(--green); }
+.s-step.wait { color:var(--dim); }
+
+/* S4: Full results */
+.s-results { background:var(--bg); min-height:440px; }
+.s-card-head { background:linear-gradient(135deg,rgba(167,139,250,.13),rgba(56,189,248,.07)); padding:0.75rem 1rem; display:flex; justify-content:space-between; align-items:flex-start; border-bottom:1px solid var(--border); }
+.s-user { display:flex; align-items:center; gap:0.5rem; }
+.s-avatar { width:24px; height:24px; border-radius:50%; background:var(--surface2); display:flex; align-items:center; justify-content:center; font-size:0.75rem; border:1px solid var(--border2); flex-shrink:0; }
+.s-uname { font-family:var(--fd); font-size:0.64rem; font-weight:700; }
+.s-usub { font-family:var(--fm); font-size:0.4rem; color:var(--muted); }
+.s-archlabel { font-family:var(--fm); font-size:0.38rem; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; text-align:right; }
+.s-archname { font-family:var(--fd); font-size:0.8rem; font-weight:800; color:var(--purple); }
+.s-card-body { display:grid; grid-template-columns:1fr 1fr; }
+.s-sec { padding:0.65rem 0.85rem; border-right:1px solid var(--border); border-bottom:1px solid var(--border); }
+.s-sec.full { grid-column:1/-1; border-right:none; }
+.s-sec.nobot { border-bottom:none; }
+.s-slabel { font-family:var(--fm); font-size:0.38rem; color:var(--dim); text-transform:uppercase; letter-spacing:.1em; margin-bottom:0.45rem; }
+.s-bar-row { display:flex; align-items:center; gap:0.35rem; margin-bottom:0.22rem; }
+.s-blabel { font-size:0.38rem; color:var(--muted); width:44px; text-align:right; flex-shrink:0; }
+.s-btrack { flex:1; height:3px; background:var(--border); border-radius:100px; overflow:hidden; }
+.s-bfill { height:100%; border-radius:100px; }
+.s-bval { font-family:var(--fm); font-size:0.36rem; color:var(--dim); width:18px; }
+.s-donut-row { display:flex; align-items:center; gap:0.6rem; }
+.s-donut { width:50px; height:50px; border-radius:50%; flex-shrink:0; background:conic-gradient(#a78bfa 0% 35%,#38bdf8 35% 56%,#fb923c 56% 72%,#4ade80 72% 86%,#f43f5e 86% 100%); position:relative; }
+.s-donut::after { content:''; position:absolute; inset:12px; border-radius:50%; background:var(--surface); }
+.s-glist { display:flex; flex-direction:column; gap:0.22rem; }
+.s-gi { display:flex; align-items:center; gap:0.3rem; font-size:0.38rem; color:var(--muted); }
+.s-gdot { width:5px; height:5px; border-radius:1px; flex-shrink:0; }
+.s-alter { background:var(--surface2); border-radius:8px; padding:0.55rem 0.65rem; display:flex; align-items:flex-start; gap:0.5rem; }
+.s-aicon { width:26px; height:26px; border-radius:6px; background:var(--purple); display:flex; align-items:center; justify-content:center; font-size:0.9rem; flex-shrink:0; }
+.s-aname { font-family:var(--fd); font-size:0.62rem; font-weight:800; color:var(--purple); margin-bottom:0.15rem; }
+.s-adesc { font-size:0.38rem; color:var(--muted); line-height:1.6; }
+.s-atags { display:flex; flex-wrap:wrap; gap:0.2rem; margin-top:0.3rem; }
+.s-tag { font-family:var(--fm); font-size:0.35rem; padding:0.12rem 0.35rem; border-radius:100px; border:1px solid var(--border2); color:var(--muted); }
+.s-alist { display:flex; flex-direction:column; gap:0.3rem; }
+.s-arow { display:flex; align-items:center; gap:0.5rem; }
+.s-anum { font-family:var(--fm); font-size:0.38rem; color:var(--dim); width:12px; text-align:center; }
+.s-aimg { width:22px; height:22px; border-radius:50%; background:var(--surface2); display:flex; align-items:center; justify-content:center; font-size:0.65rem; border:1px solid var(--border); }
+.s-aname2 { font-size:0.45rem; font-weight:500; }
+.s-agenre { font-family:var(--fm); font-size:0.35rem; color:var(--dim); }
+.s-pquote { background:var(--surface2); border-left:2px solid var(--purple); padding:0.55rem 0.65rem; border-radius:0 6px 6px 0; margin-bottom:0.4rem; }
+.s-pquote p { font-style:italic; font-size:0.42rem; color:var(--muted); line-height:1.7; }
+.s-pquote cite { display:block; margin-top:0.25rem; font-family:var(--fm); font-size:0.35rem; color:var(--dim); font-style:normal; }
+.s-pstats { display:grid; grid-template-columns:repeat(3,1fr); gap:0.4rem; }
+.s-pstat { background:var(--surface2); border-radius:6px; padding:0.5rem; text-align:center; }
+.s-pval { font-family:var(--fd); font-size:0.8rem; font-weight:800; color:var(--purple); }
+.s-plabel { font-family:var(--fm); font-size:0.35rem; color:var(--dim); }
+.s-share-row { display:flex; gap:0.4rem; padding:0.6rem 0.85rem 0.75rem; }
+.s-sbtn { font-family:var(--fd); font-size:0.44rem; font-weight:700; padding:0.32rem 0.65rem; border-radius:100px; }
+.s-sbtn.g { background:var(--green); color:#061206; }
+.s-sbtn.s { background:var(--surface2); color:var(--muted); border:1px solid var(--border2); }
+
+/* Archetype variants */
+.s-arch-energy .s-archname { color:var(--orange); }
+.s-arch-energy .s-card-head { background:linear-gradient(135deg,rgba(249,115,22,.13),rgba(251,146,60,.06)); }
+.s-arch-eclectic .s-archname { color:var(--orange); }
+.s-arch-eclectic .s-donut { background:conic-gradient(#fb923c 0% 22%,#a78bfa 22% 41%,#38bdf8 41% 59%,#4ade80 59% 75%,#facc15 75% 86%,#f43f5e 86% 100%); }
+.s-arch-eclectic .s-aname { color:var(--orange); }
+.s-arch-eclectic .s-aicon { background:var(--orange); }
+
+/* Notif */
+.s-notif { background:var(--surface2); border:1px solid var(--green); color:var(--green); font-family:var(--fm); font-size:0.5rem; padding:0.45rem 1rem; border-radius:100px; display:inline-flex; align-items:center; gap:0.4rem; margin:0.5rem auto; }
+
+/* Mobile */
+.s-mobile-wrap { max-width:200px; margin:0 auto; }
+.s-mobile { background:var(--bg); border-radius:8px; overflow:hidden; }
+.s-mobile .s-hero { padding:1rem 0.75rem; }
+.s-mobile .s-h1 { font-size:1rem; }
+.s-mobile .s-arch-grid { grid-template-columns:repeat(2,1fr); }
+.s-mobile .s-card-body { grid-template-columns:1fr; }
+.s-mobile .s-sec { border-right:none; }
+</style>
+</head>
+<body>
+
+<div class="page-title">SoundSoul — Screenshots</div>
+<p class="page-sub"><span>14 screens</span> · All major flows · Landing → Auth → Loading → Results → Share → Mobile</p>
+
+<div class="grid">
+
+  <!-- SECTION: Landing -->
+  <div class="section-label">Landing & Onboarding</div>
+
+  <!-- 01 Landing -->
+  <div class="screen-wrap">
+    <div class="browser">
+      <div class="bar"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div><div class="url">soundsoul.app</div></div>
+      <div class="s-landing">
+        <div class="s-nav"><div class="s-logo">Sound<span>Soul</span></div><div class="s-pill">Music DNA Analyzer</div></div>
+        <div class="s-hero">
+          <div class="s-eyebrow">Your music, decoded</div>
+          <div class="s-h1">What does your<br>taste say <em>about you?</em></div>
+          <div class="s-desc">Connect Spotify and get a deep personality profile — listening archetype, genre DNA, mood spectrum, and your music alter ego.</div>
+          <div class="s-btns"><button class="s-btn-g">🎵 Connect Spotify</button><button class="s-btn-s">✦ Try demo</button></div>
+          <div class="s-fn">Read-only access · No data stored · Instant analysis</div>
+          <div class="s-arch-grid">
+            <div class="s-arch"><span class="s-ae">🌙</span><span class="s-an">Night Drifter</span></div>
+            <div class="s-arch"><span class="s-ae">⚡</span><span class="s-an">Energy Seeker</span></div>
+            <div class="s-arch"><span class="s-ae">🎨</span><span class="s-an">Indie Curator</span></div>
+            <div class="s-arch"><span class="s-ae">🌊</span><span class="s-an">Mood Surfer</span></div>
+            <div class="s-arch"><span class="s-ae">🔮</span><span class="s-an">Deep Diver</span></div>
+            <div class="s-arch"><span class="s-ae">🎭</span><span class="s-an">Eclectic Soul</span></div>
+            <div class="s-arch"><span class="s-ae">🏆</span><span class="s-an">Trend Oracle</span></div>
+            <div class="s-arch"><span class="s-ae">💎</span><span class="s-an">Nostalgist</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="caption"><span class="cap-num">01</span>Landing — Hero + 8 archetype preview grid</div>
+  </div>
+
+  <!-- 02 OAuth Setup -->
+  <div class="screen-wrap">
+    <div class="browser">
+      <div class="bar"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div><div class="url">soundsoul.app → Connect</div></div>
+      <div class="s-oauth">
+        <div class="s-oauth-nav"><div class="s-logo">Sound<span>Soul</span></div><div class="s-pill">Music DNA Analyzer</div></div>
+        <div class="s-oauth-card">
+          <div class="s-ocard-t">Set up Spotify Access</div>
+          <div class="s-ocard-sub">Enter your Spotify API credentials. These are used only in your browser and never stored. <a>Create an app at developer.spotify.com →</a></div>
+          <span class="s-olabel">Client ID</span>
+          <div class="s-oinput">Paste your Spotify Client ID...</div>
+          <div class="s-obuttons">
+            <div class="s-obtn-g">Connect →</div>
+            <div class="s-obtn-s">Cancel</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="caption"><span class="cap-num">02</span>Spotify OAuth credentials setup screen</div>
+  </div>
+
+  <!-- 03 Loading -->
+  <div class="screen-wrap">
+    <div class="browser">
+      <div class="bar"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div><div class="url">soundsoul.app → Analyzing…</div></div>
+      <div class="s-loading">
+        <div class="s-spinner"></div>
+        <div class="s-ltitle">Analyzing your music DNA</div>
+        <div class="s-step done">✓ Fetching top artists</div>
+        <div class="s-step done">✓ Analyzing audio features</div>
+        <div class="s-step active">◎ Computing mood spectrum</div>
+        <div class="s-step wait">○ Classifying archetype</div>
+        <div class="s-step wait">○ Generating alter ego</div>
+      </div>
+    </div>
+    <div class="caption"><span class="cap-num">03</span>Step-by-step animated loading state</div>
+  </div>
+
+  <!-- SECTION: Results -->
+  <div class="section-label">Results Card — Night Drifter</div>
+
+  <!-- 04 Full results -->
+  <div class="screen-wrap" style="grid-column:1/3">
+    <div class="browser">
+      <div class="bar"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div><div class="url">soundsoul.app → Your Profile</div></div>
+      <div class="s-results">
+        <div class="s-card-head">
+          <div class="s-user"><div class="s-avatar">🎵</div><div><div class="s-uname">Alex Chen</div><div class="s-usub">SoundSoul Analysis · 2025</div></div></div>
+          <div><div class="s-archlabel">Your archetype</div><div class="s-archname">🌙 Night Drifter</div></div>
+        </div>
+        <div class="s-card-body">
+          <div class="s-sec">
+            <div class="s-slabel">Mood Spectrum</div>
+            <div class="s-bar-row"><span class="s-blabel">Joyful</span><div class="s-btrack"><div class="s-bfill" style="width:32%;background:#facc15"></div></div><span class="s-bval">32</span></div>
+            <div class="s-bar-row"><span class="s-blabel">Energetic</span><div class="s-btrack"><div class="s-bfill" style="width:41%;background:#f97316"></div></div><span class="s-bval">41</span></div>
+            <div class="s-bar-row"><span class="s-blabel">Danceable</span><div class="s-btrack"><div class="s-bfill" style="width:52%;background:#4ade80"></div></div><span class="s-bval">52</span></div>
+            <div class="s-bar-row"><span class="s-blabel">Acoustic</span><div class="s-btrack"><div class="s-bfill" style="width:64%;background:#38bdf8"></div></div><span class="s-bval">64</span></div>
+            <div class="s-bar-row"><span class="s-blabel">Instrumental</span><div class="s-btrack"><div class="s-bfill" style="width:58%;background:#a78bfa"></div></div><span class="s-bval">58</span></div>
+          </div>
+          <div class="s-sec" style="border-right:none">
+            <div class="s-slabel">Genre DNA</div>
+            <div class="s-donut-row">
+              <div class="s-donut"></div>
+              <div class="s-glist">
+                <div class="s-gi"><div class="s-gdot" style="background:#a78bfa"></div>electronic 35%</div>
+                <div class="s-gi"><div class="s-gdot" style="background:#38bdf8"></div>indie 21%</div>
+                <div class="s-gi"><div class="s-gdot" style="background:#fb923c"></div>ambient 16%</div>
+                <div class="s-gi"><div class="s-gdot" style="background:#4ade80"></div>folk 14%</div>
+                <div class="s-gi"><div class="s-gdot" style="background:#f43f5e"></div>jazz 14%</div>
+              </div>
+            </div>
+          </div>
+          <div class="s-sec full">
+            <div class="s-slabel">Music Alter Ego</div>
+            <div class="s-alter">
+              <div class="s-aicon">🌃</div>
+              <div><div class="s-aname">The Midnight Architect</div><div class="s-adesc">In another life, you're scoring slow-cinema films in a rain-soaked city. Brian Eno would call you for advice.</div><div class="s-atags"><span class="s-tag">Atmospheric</span><span class="s-tag">Nocturnal</span><span class="s-tag">Introspective</span><span class="s-tag">Textured</span></div></div>
+            </div>
+          </div>
+          <div class="s-sec nobot">
+            <div class="s-slabel">Top Artists</div>
+            <div class="s-alist">
+              <div class="s-arow"><span class="s-anum">1</span><div class="s-aimg">🎹</div><div><div class="s-aname2">FKJ</div><div class="s-agenre">french house</div></div></div>
+              <div class="s-arow"><span class="s-anum">2</span><div class="s-aimg">🌿</div><div><div class="s-aname2">Novo Amor</div><div class="s-agenre">indie folk</div></div></div>
+              <div class="s-arow"><span class="s-anum">3</span><div class="s-aimg">🎺</div><div><div class="s-aname2">Bonobo</div><div class="s-agenre">nu jazz</div></div></div>
+              <div class="s-arow"><span class="s-anum">4</span><div class="s-aimg">🎻</div><div><div class="s-aname2">Ólafur Arnalds</div><div class="s-agenre">neoclassical</div></div></div>
+              <div class="s-arow"><span class="s-anum">5</span><div class="s-aimg">🔊</div><div><div class="s-aname2">Jon Hopkins</div><div class="s-agenre">electronic</div></div></div>
+            </div>
+          </div>
+          <div class="s-sec nobot" style="border-right:none">
+            <div class="s-slabel">Personality Read</div>
+            <div class="s-pquote"><p>You process the world through feeling first, logic second. Music isn't background noise for you — it's the internal weather system that tells you who you are on a given day.</p><cite>— SoundSoul AI Personality Engine</cite></div>
+            <div class="s-pstats">
+              <div class="s-pstat"><div class="s-pval">87%</div><div class="s-plabel">Introvert</div></div>
+              <div class="s-pstat"><div class="s-pval">94%</div><div class="s-plabel">Feeler</div></div>
+              <div class="s-pstat"><div class="s-pval">72%</div><div class="s-plabel">Depth &gt; Width</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="s-share-row">
+          <div class="s-sbtn g">📸 Save as Image</div>
+          <div class="s-sbtn s">🔗 Copy Share Text</div>
+          <div class="s-sbtn s">↺ Re-analyze</div>
+        </div>
+      </div>
+    </div>
+    <div class="caption"><span class="cap-num">04</span>Full results card — Night Drifter archetype with all sections</div>
+  </div>
+
+  <!-- 05 Mood Spectrum close-up -->
+  <div class="screen-wrap">
+    <div class="browser">
+      <div class="bar"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div><div class="url">soundsoul.app → Mood Spectrum</div></div>
+      <div style="background:var(--bg);padding:1rem">
+        <div class="s-slabel" style="font-family:var(--fm);font-size:0.38rem;color:var(--dim);text-transform:uppercase;letter-spacing:.1em;margin-bottom:0.75rem">Mood Spectrum</div>
+        <div style="display:flex;flex-direction:column;gap:0.55rem">
+          <div class="s-bar-row"><span class="s-blabel">Joyful</span><div class="s-btrack" style="height:5px"><div class="s-bfill" style="width:32%;background:#facc15"></div></div><span class="s-bval">32</span></div>
+          <div class="s-bar-row"><span class="s-blabel">Energetic</span><div class="s-btrack" style="height:5px"><div class="s-bfill" style="width:41%;background:#f97316"></div></div><span class="s-bval">41</span></div>
+          <div class="s-bar-row"><span class="s-blabel">Danceable</span><div class="s-btrack" style="height:5px"><div class="s-bfill" style="width:52%;background:#4ade80"></div></div><span class="s-bval">52</span></div>
+          <div class="s-bar-row"><span class="s-blabel">Acoustic</span><div class="s-btrack" style="height:5px"><div class="s-bfill" style="width:64%;background:#38bdf8"></div></div><span class="s-bval">64</span></div>
+          <div class="s-bar-row"><span class="s-blabel">Instrumental</span><div class="s-btrack" style="height:5px"><div class="s-bfill" style="width:58%;background:#a78bfa"></div></div><span class="s-bval">58</span></div>
+        </div>
+        <div style="margin-top:0.75rem;font-family:var(--fm);font-size:0.38rem;color:var(--dim);line-height:1.6">Source: Spotify Audio Features API<br>Averaged across top 20 tracks · medium_term</div>
+      </div>
+    </div>
+    <div class="caption"><span class="cap-num">05</span>Mood Spectrum — 5 audio feature dimensions animated</div>
+  </div>
+
+  <!-- 06 Genre DNA -->
+  <div class="screen-wrap">
+    <div class="browser">
+      <div class="bar"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div><div class="url">soundsoul.app → Genre DNA</div></div>
+      <div style="background:var(--bg);padding:1rem">
+        <div style="font-family:var(--fm);font-size:0.38rem;color:var(--dim);text-transform:uppercase;letter-spacing:.1em;margin-bottom:0.75rem">Genre DNA</div>
+        <div class="s-donut-row" style="justify-content:center;gap:1.5rem">
+          <div class="s-donut" style="width:80px;height:80px"></div>
+          <div class="s-glist" style="gap:0.5rem">
+            <div class="s-gi" style="font-size:0.6rem"><div class="s-gdot" style="background:#a78bfa;width:8px;height:8px;border-radius:2px"></div>electronic<span style="margin-left:auto;color:var(--muted)">35%</span></div>
+            <div class="s-gi" style="font-size:0.6rem"><div class="s-gdot" style="background:#38bdf8;width:8px;height:8px;border-radius:2px"></div>indie<span style="margin-left:auto;color:var(--muted)">21%</span></div>
+            <div class="s-gi" style="font-size:0.6rem"><div class="s-gdot" style="background:#fb923c;width:8px;height:8px;border-radius:2px"></div>ambient<span style="margin-left:auto;color:var(--muted)">16%</span></div>
+            <div class="s-gi" style="font-size:0.6rem"><div class="s-gdot" style="background:#4ade80;width:8px;height:8px;border-radius:2px"></div>folk<span style="margin-left:auto;color:var(--muted)">14%</span></div>
+            <div class="s-gi" style="font-size:0.6rem"><div class="s-gdot" style="background:#f43f5e;width:8px;height:8px;border-radius:2px"></div>jazz<span style="margin-left:auto;color:var(--muted)">14%</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="caption"><span class="cap-num">06</span>Genre DNA — Chart.js donut with custom legend</div>
+  </div>
+
+  <!-- 07 Alter Ego -->
+  <div class="screen-wrap">
+    <div class="browser">
+      <div class="bar"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div><div class="url">soundsoul.app → Alter Ego</div></div>
+      <div style="background:var(--bg);padding:1rem">
+        <div style="font-family:var(--fm);font-size:0.38rem;color:var(--dim);text-transform:uppercase;letter-spacing:.1em;margin-bottom:0.6rem">Music Alter Ego</div>
+        <div class="s-alter" style="padding:0.85rem;border-radius:10px;gap:0.75rem">
+          <div class="s-aicon" style="width:36px;height:36px;border-radius:8px;font-size:1.2rem">🌃</div>
+          <div>
+            <div class="s-aname" style="font-size:0.88rem;margin-bottom:0.25rem">The Midnight Architect</div>
+            <div class="s-adesc" style="font-size:0.55rem;line-height:1.7">In another life, you're scoring slow-cinema films in a rain-soaked city. Brian Eno would call you for advice.</div>
+            <div class="s-atags" style="margin-top:0.4rem">
+              <span class="s-tag">Atmospheric</span><span class="s-tag">Nocturnal</span><span class="s-tag">Introspective</span><span class="s-tag">Textured</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="caption"><span class="cap-num">07</span>Music Alter Ego — archetype-specific persona card</div>
+  </div>
+
+  <!-- SECTION: Alternative archetypes -->
+  <div class="section-label">Alternative Archetypes</div>
+
+  <!-- 11 Energy Seeker demo -->
+  <div class="screen-wrap">
+    <div class="browser">
+      <div class="bar"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div><div class="url">soundsoul.app → Energy Seeker</div></div>
+      <div class="s-results s-arch-energy">
+        <div class="s-card-head" style="background:linear-gradient(135deg,rgba(249,115,22,.15),rgba(251,146,60,.07))">
+          <div class="s-user"><div class="s-avatar">⚡</div><div><div class="s-uname">Sam Torres</div><div class="s-usub">SoundSoul Analysis · 2025</div></div></div>
+          <div><div class="s-archlabel">Your archetype</div><div class="s-archname" style="color:var(--orange)">⚡ Energy Seeker</div></div>
+        </div>
+        <div class="s-card-body">
+          <div class="s-sec">
+            <div class="s-slabel">Mood Spectrum</div>
+            <div class="s-bar-row"><span class="s-blabel">Joyful</span><div class="s-btrack"><div class="s-bfill" style="width:45%;background:#facc15"></div></div><span class="s-bval">45</span></div>
+            <div class="s-bar-row"><span class="s-blabel">Energetic</span><div class="s-btrack"><div class="s-bfill" style="width:78%;background:#f97316"></div></div><span class="s-bval">78</span></div>
+            <div class="s-bar-row"><span class="s-blabel">Danceable</span><div class="s-btrack"><div class="s-bfill" style="width:51%;background:#4ade80"></div></div><span class="s-bval">51</span></div>
+            <div class="s-bar-row"><span class="s-blabel">Acoustic</span><div class="s-btrack"><div class="s-bfill" style="width:18%;background:#38bdf8"></div></div><span class="s-bval">18</span></div>
+            <div class="s-bar-row"><span class="s-blabel">Instrumental</span><div class="s-btrack"><div class="s-bfill" style="width:8%;background:#a78bfa"></div></div><span class="s-bval">8</span></div>
+          </div>
+          <div class="s-sec" style="border-right:none">
+            <div class="s-slabel">Genre DNA</div>
+            <div class="s-donut-row">
+              <div class="s-donut" style="background:conic-gradient(#f97316 0% 32%,#fb923c 32% 58%,#38bdf8 58% 74%,#a78bfa 74% 87%,#4ade80 87% 100%)"></div>
+              <div class="s-glist">
+                <div class="s-gi"><div class="s-gdot" style="background:#f97316"></div>metalcore 32%</div>
+                <div class="s-gi"><div class="s-gdot" style="background:#fb923c"></div>alt rock 26%</div>
+                <div class="s-gi"><div class="s-gdot" style="background:#38bdf8"></div>indie pop 16%</div>
+                <div class="s-gi"><div class="s-gdot" style="background:#a78bfa"></div>psychedelic 14%</div>
+                <div class="s-gi"><div class="s-gdot" style="background:#4ade80"></div>pop punk 12%</div>
+              </div>
+            </div>
+          </div>
+          <div class="s-sec full">
+            <div class="s-slabel">Music Alter Ego</div>
+            <div class="s-alter">
+              <div class="s-aicon" style="background:var(--orange)">⚡</div>
+              <div><div class="s-aname" style="color:var(--orange)">The Storm Generator</div><div class="s-adesc">Your alternate self is DJ'ing arenas at 140 BPM, turning 50,000 humans into one heaving organism.</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="s-share-row">
+          <div class="s-sbtn g">📸 Save as Image</div>
+          <div class="s-sbtn s">🔗 Copy Share Text</div>
+          <div class="s-sbtn s">↺ Re-analyze</div>
+        </div>
+      </div>
+    </div>
+    <div class="caption"><span class="cap-num">11</span>Demo — Energy Seeker archetype (Sam Torres persona)</div>
+  </div>
+
+  <!-- 12 Eclectic Soul demo -->
+  <div class="screen-wrap">
+    <div class="browser">
+      <div class="bar"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div><div class="url">soundsoul.app → Eclectic Soul</div></div>
+      <div class="s-results s-arch-eclectic">
+        <div class="s-card-head" style="background:linear-gradient(135deg,rgba(251,146,60,.13),rgba(250,204,21,.07))">
+          <div class="s-user"><div class="s-avatar">🎭</div><div><div class="s-uname">Jordan Rivera</div><div class="s-usub">SoundSoul Analysis · 2025</div></div></div>
+          <div><div class="s-archlabel">Your archetype</div><div class="s-archname" style="color:var(--orange)">🎭 Eclectic Soul</div></div>
+        </div>
+        <div class="s-card-body">
+          <div class="s-sec">
+            <div class="s-slabel">Mood Spectrum</div>
+            <div class="s-bar-row"><span class="s-blabel">Joyful</span><div class="s-btrack"><div class="s-bfill" style="width:58%;background:#facc15"></div></div><span class="s-bval">58</span></div>
+            <div class="s-bar-row"><span class="s-blabel">Energetic</span><div class="s-btrack"><div class="s-bfill" style="width:62%;background:#f97316"></div></div><span class="s-bval">62</span></div>
+            <div class="s-bar-row"><span class="s-blabel">Danceable</span><div class="s-btrack"><div class="s-bfill" style="width:74%;background:#4ade80"></div></div><span class="s-bval">74</span></div>
+            <div class="s-bar-row"><span class="s-blabel">Acoustic</span><div class="s-btrack"><div class="s-bfill" style="width:32%;background:#38bdf8"></div></div><span class="s-bval">32</span></div>
+            <div class="s-bar-row"><span class="s-blabel">Instrumental</span><div class="s-btrack"><div class="s-bfill" style="width:4%;background:#a78bfa"></div></div><span class="s-bval">4</span></div>
+          </div>
+          <div class="s-sec" style="border-right:none">
+            <div class="s-slabel">Genre DNA</div>
+            <div class="s-donut-row">
+              <div class="s-donut s-arch-eclectic" style="background:conic-gradient(#fb923c 0% 22%,#a78bfa 22% 41%,#38bdf8 41% 59%,#4ade80 59% 75%,#facc15 75% 87%,#f43f5e 87% 100%)"></div>
+              <div class="s-glist">
+                <div class="s-gi"><div class="s-gdot" style="background:#fb923c"></div>r&amp;b 22%</div>
+                <div class="s-gi"><div class="s-gdot" style="background:#a78bfa"></div>hip-hop 19%</div>
+                <div class="s-gi"><div class="s-gdot" style="background:#38bdf8"></div>neo soul 18%</div>
+                <div class="s-gi"><div class="s-gdot" style="background:#4ade80"></div>indie 16%</div>
+                <div class="s-gi"><div class="s-gdot" style="background:#facc15"></div>funk 13%</div>
+              </div>
+            </div>
+          </div>
+          <div class="s-sec full">
+            <div class="s-slabel">Music Alter Ego</div>
+            <div class="s-alter">
+              <div class="s-aicon" style="background:var(--orange)">🎭</div>
+              <div><div class="s-aname" style="color:var(--orange)">The Boundary Dissolvist</div><div class="s-adesc">Your radio show would have no format, no rules, and a cult following of half a million devoted listeners.</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="s-share-row">
+          <div class="s-sbtn g">📸 Save as Image</div>
+          <div class="s-sbtn s">🔗 Copy Share Text</div>
+          <div class="s-sbtn s">↺ Re-analyze</div>
+        </div>
+      </div>
+    </div>
+    <div class="caption"><span class="cap-num">12</span>Demo — Eclectic Soul archetype (Jordan Rivera persona)</div>
+  </div>
+
+  <!-- SECTION: Share + Mobile -->
+  <div class="section-label">Share UX & Mobile</div>
+
+  <!-- 13 Share / Export -->
+  <div class="screen-wrap">
+    <div class="browser">
+      <div class="bar"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div><div class="url">soundsoul.app → Share</div></div>
+      <div style="background:var(--bg);padding:1.25rem">
+        <div style="display:flex;flex-direction:column;gap:0.75rem">
+          <div style="font-family:var(--fm);font-size:0.5rem;color:var(--muted)">Share your result</div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+            <div class="s-sbtn g" style="font-size:0.52rem;padding:0.45rem 0.9rem">📸 Save as Image</div>
+            <div class="s-sbtn s" style="font-size:0.52rem;padding:0.45rem 0.9rem">🔗 Copy Share Text</div>
+            <div class="s-sbtn s" style="font-size:0.52rem;padding:0.45rem 0.9rem">↺ Re-analyze</div>
+          </div>
+          <div style="background:var(--surface);border:1px solid var(--border2);border-radius:8px;padding:0.75rem">
+            <div style="font-family:var(--fm);font-size:0.44rem;color:var(--muted);line-height:1.8">🎵 My SoundSoul music personality: 🌙 Night Drifter<br><br>Analyzed by SoundSoul — discover your music DNA and listening archetype.<br><br>#SoundSoul #MusicPersonality #SpotifyWrapped</div>
+          </div>
+          <div style="display:flex;justify-content:center">
+            <div class="s-notif">✓ Copied to clipboard!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="caption"><span class="cap-num">13</span>Share flow — image export + pre-formatted caption copy</div>
+  </div>
+
+  <!-- 14 Mobile -->
+  <div class="screen-wrap">
+    <div class="browser">
+      <div class="bar"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div><div class="url">soundsoul.app (mobile)</div></div>
+      <div style="background:var(--bg);padding:0.5rem;display:flex;justify-content:center">
+        <div class="s-mobile-wrap">
+          <div class="s-mobile">
+            <div class="s-nav"><div class="s-logo">Sound<span>Soul</span></div></div>
+            <div class="s-hero" style="padding:1rem 0.75rem">
+              <div class="s-eyebrow">Your music, decoded</div>
+              <div class="s-h1" style="font-size:1.05rem">What does your<br>taste say <em>about you?</em></div>
+              <div class="s-desc">Connect Spotify for a deep personality profile.</div>
+              <div class="s-btns" style="flex-direction:column;align-items:stretch;gap:0.4rem">
+                <button class="s-btn-g" style="justify-content:center">🎵 Connect Spotify</button>
+                <button class="s-btn-s">✦ Try demo</button>
+              </div>
+            </div>
+            <div class="s-arch-grid" style="grid-template-columns:repeat(2,1fr);margin:0 0.5rem 0.5rem">
+              <div class="s-arch"><span class="s-ae">🌙</span><span class="s-an">Night Drifter</span></div>
+              <div class="s-arch"><span class="s-ae">⚡</span><span class="s-an">Energy Seeker</span></div>
+              <div class="s-arch"><span class="s-ae">🎨</span><span class="s-an">Indie Curator</span></div>
+              <div class="s-arch"><span class="s-ae">🌊</span><span class="s-an">Mood Surfer</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="caption"><span class="cap-num">14</span>Mobile responsive — single-column layout, touch-friendly CTAs</div>
+  </div>
+
+</div>
+
+<div style="margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+  <div style="font-family:var(--fd);font-size:0.88rem;font-weight:800">Sound<span style="color:var(--green)">Soul</span></div>
+  <div style="font-family:var(--fm);font-size:0.6rem;color:var(--dim)">14 screens · Challenge submission · May 2025</div>
+</div>
+
+</body>
+</html>
